@@ -16,10 +16,28 @@ Commit the workflow that
 `.github/workflows/build.yml` along with the submodule reference,
 configuration links and lockfiles.
 
-GitHub builds each push to the default branch independently. When
-you push another commit to an open pull request, GitHub cancels the
-previous build for that pull request. You can also start a build
-manually from the Actions tab without interrupting other builds.
+GitHub builds each push to `main` independently. Other branches don't
+start a push workflow. Opening or updating a pull request starts a
+build and cancels any previous build for that pull request. Manual
+builds from the Actions tab don't interrupt other builds.
+
+### Choosing the push branch
+
+If the project uses another branch, set its name in the Makefile:
+
+```makefile
+ADBR_BUILD_BRANCH := release/stable
+```
+
+Use one Git branch name containing only letters, digits, dots,
+underscores, hyphens and slashes. Setup rejects wildcard patterns.
+
+> `make adbr/setup/workflow` replaces `.github/workflows/build.yml`.
+> Save any edits to that file first.
+
+Run `make adbr/setup/workflow` and commit the Makefile and workflow
+together. Repeat this step if the branch changes. The filter only
+applies to pushes, not to pull requests or manual builds.
 
 ### Workflow revision
 

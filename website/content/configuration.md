@@ -93,6 +93,7 @@ set an empty default.
 | Variable | Purpose and default |
 | --- | --- |
 | `VERBOSE` | Show recipe commands. Defaults to `false`. |
+| `ADBR_BUILD_BRANCH` | Branch that triggers push builds. Defaults to `main`. |
 | `ADBR_BUILD_RUNNER` | CI runner. Defaults to `ubuntu-latest`, or `macos-latest` with Expo. |
 | `GO_BUILD_TAGS` | Extra comma-separated Go build tags. Empty by default. |
 | `HUGO_ROOT` | Hugo site directory. Defaults to `.`. |
@@ -123,9 +124,9 @@ HUGO_ROOT := website
 - Put `VERBOSE := true` before the includes to show every command,
   since Make checks `VERBOSE` when it reads the shared Makefile.
   For a single run, use `make VERBOSE=true lint`.
-- After changing `ADBR_BUILD_RUNNER` in the Makefile,
-  [regenerate the workflow](ci.md#choosing-a-runner). Setup writes
-  the runner name into the file that GitHub reads.
+- After changing [`ADBR_BUILD_BRANCH`](ci.md#choosing-the-push-branch)
+  or [`ADBR_BUILD_RUNNER`](ci.md#choosing-a-runner) in the Makefile,
+  regenerate the workflow with `make adbr/setup/workflow`.
 
 ## Choosing tools
 

@@ -12,14 +12,44 @@ load ../../../test_helper.bash
 	grep --quiet 'contents: read' .github/workflows/build.yml
 }
 
-@test "the generated workflow checks the default branch for pushes" {
+@test "the generated workflow filters pushes to main without skipping jobs" {
 	# Given the default workflow template
 
 	# When
 	make adbr/setup/workflow
 
 	# Then
-	grep --quiet 'github.event.repository.default_branch' .github/workflows/build.yml
+	local workflow=.github/workflows/build.yml
+	grep -Fxq '  pull_request:' "$workflow"
+	grep -Fxq '  workflow_dispatch:' "$workflow"
+	grep -Fxq '    branches: ["main"]' "$workflow"
+	run grep -F 'github.event.repository.default_branch' "$workflow"
+	[[ $status == 1 ]]
+}
+
+@test "setup uses the project's build branch for pushes" {
+	# Given
+	echo 'ADBR_BUILD_BRANCH := release/stable' >>Makefile
+
+	# When
+	make adbr/setup
+
+	# Then
+	grep -Fxq '    branches: ["release/stable"]' .github/workflows/build.yml
+}
+
+@test "invalid build branches leave the existing workflow intact" {
+	# Given
+	make adbr/setup/workflow
+	local branch
+	for branch in '' '**' 'release..stable'; do
+		# When
+		run make ADBR_BUILD_BRANCH="$branch" adbr/setup/workflow
+
+		# Then
+		[[ $status != 0 && $output == *ADBR_BUILD_BRANCH* ]]
+		grep -Fxq '    branches: ["main"]' .github/workflows/build.yml
+	done
 }
 
 @test "the framework builds pull requests and limits branch pushes to main" {

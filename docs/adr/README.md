@@ -15,6 +15,7 @@ For current commands and settings, see the [project reference](../usage.md).
 9. [Test the outcome a consumer can observe](0009-fixtures.md)
 10. [Keep language runtimes out of shared linting](0010-shared-tools.md)
 11. [Use the submodule for CI](0011-submodule-ci.md)
+12. [Filter pushes before starting a workflow](0012-push-branch.md)
 
 Record a new decision when a change alters a promise to consumers or
 resolves a conflict between principles. Describe the concrete case, the
