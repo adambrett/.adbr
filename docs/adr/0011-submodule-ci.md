@@ -12,7 +12,8 @@ only the submodule could leave CI running old steps against new Makefiles.
 
 Check out the recorded submodule before running its setup and build
 actions. Keep the runner, triggers and permissions in the consumer
-workflow. Run the same two actions in adbr's own reusable workflow.
+workflow. Run the same two actions directly from adbr's own checkout
+on Linux and macOS.
 
 ## Consequences
 

@@ -33,13 +33,13 @@ load ../../../test_helper.bash
 	make lint-actions
 }
 
-@test "the reusable workflow runs both actions from its own revision" {
+@test "the framework build runs both actions from its checkout" {
 	# Given a new project
 
 	# When
 	make adbr/setup
 
 	# Then
-	grep --fixed-strings 'uses: $/.github/actions/setup' .adbr/.github/workflows/build.yml
-	grep --fixed-strings 'uses: $/.github/actions/build' .adbr/.github/workflows/build.yml
+	grep --fixed-strings 'uses: ./.github/actions/setup' .adbr/.github/workflows/build.yml
+	grep --fixed-strings 'uses: ./.github/actions/build' .adbr/.github/workflows/build.yml
 }
