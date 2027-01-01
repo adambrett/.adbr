@@ -28,6 +28,11 @@ configuration, run `mise install` followed by `make depend`.
 Start with a clean working tree, including the submodule. Check for
 changes inside `.adbr/` with `git -C .adbr status --short`.
 
+Push builds now use `main` instead of following the repository's
+default branch. If the default branch has another name, set
+[`ADBR_BUILD_BRANCH`](ci.md#choosing-the-push-branch) in the Makefile
+before updating.
+
 > Updating .adbr repeats setup, replacing `renovate.json` and
 > `.github/workflows/build.yml`. Save any changes to those files
 > first and keep custom jobs in a separate workflow.

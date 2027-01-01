@@ -4,7 +4,7 @@ name: Build
 "on":
   pull_request:
   push:
-    branches: ["**"]
+    branches: ["${ADBR_BUILD_BRANCH}"]
   workflow_dispatch:
 
 concurrency:
@@ -16,9 +16,6 @@ permissions:
 
 jobs:
   build:
-    if: >-
-      github.event_name != 'push' ||
-      github.ref_name == github.event.repository.default_branch
     runs-on: ${ADBR_BUILD_RUNNER}
     steps:
       # yamllint disable-line rule:line-length
