@@ -10,13 +10,13 @@ load ../../../test_helper.bash
 
 	# Then
 	local workflow=.github/workflows/build.yml
-	grep --quiet 'submodules: recursive' ".adbr/$workflow"
-	grep --quiet 'persist-credentials: false' ".adbr/$workflow"
-	run grep --extended-regexp '^[[:space:]]+(secrets|token):' "$workflow" ".adbr/$workflow"
+	grep --quiet 'submodules: recursive' "$workflow"
+	grep --quiet 'persist-credentials: false' "$workflow"
+	run grep --extended-regexp '^[[:space:]]+(secrets|token):' "$workflow"
 	[[ $status == 1 ]]
 }
 
-@test "setup pins the caller to the checked out adbr revision" {
+@test "the consumer runs the setup and build actions from its submodule" {
 	# Given a consumer using the shared build workflow
 
 	# When
@@ -25,12 +25,15 @@ load ../../../test_helper.bash
 	# Then
 	local workflow=.github/workflows/build.yml
 	[[ -f "$workflow" && ! -L "$workflow" ]]
-	local sha
-	sha=$(git -C .adbr rev-parse HEAD)
-	grep --fixed-strings "uses: adambrett/.adbr/.github/workflows/build.yml@$sha" "$workflow"
+	local action
+	for action in setup build; do
+		grep --fixed-strings "uses: ./.adbr/.github/actions/$action" "$workflow"
+		[[ -f ".adbr/.github/actions/$action/action.yml" ]]
+	done
+	make lint-actions
 }
 
-@test "the build uses setup from its own revision" {
+@test "the reusable workflow runs both actions from its own revision" {
 	# Given a new project
 
 	# When
@@ -38,5 +41,5 @@ load ../../../test_helper.bash
 
 	# Then
 	grep --fixed-strings 'uses: $/.github/actions/setup' .adbr/.github/workflows/build.yml
-	[[ -f .adbr/.github/actions/setup/action.yml ]]
+	grep --fixed-strings 'uses: $/.github/actions/build' .adbr/.github/workflows/build.yml
 }

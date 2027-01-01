@@ -1,6 +1,6 @@
 # 5. Update shared policy as one reviewable change
 
-Status: Accepted
+Status: Partially superseded by [Use the submodule for CI](0011-submodule-ci.md)
 
 ## Context
 

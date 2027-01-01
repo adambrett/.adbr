@@ -20,19 +20,4 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - uses: $/.github/actions/setup
-      - name: Dependencies
-        run: make depend
-      - name: Lint
-        run: make lint
-      - name: Type check
-        run: make typecheck
-      - name: Test
-        run: make test
-      - name: Coverage
-        run: make coverage
-      - name: Validate
-        run: make validate
-      - name: Audit
-        run: make audit
-      - name: Build
-        run: make build
+      - uses: $/.github/actions/build

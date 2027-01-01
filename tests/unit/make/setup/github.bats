@@ -41,7 +41,7 @@ load ../../../test_helper.bash
 	make ADBR_BUILD_RUNNER=linux/arm64 adbr/setup
 
 	# Then
-	grep --fixed-strings 'runner: linux/arm64' .github/workflows/build.yml
+	grep --fixed-strings 'runs-on: linux/arm64' .github/workflows/build.yml
 }
 
 @test "workflow setup leaves Renovate configuration absent" {

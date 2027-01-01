@@ -22,16 +22,16 @@ a pull request, start it manually from the Actions tab.
 
 ### Workflow revision
 
-To check which revision of .adbr's reusable workflow GitHub runs,
-compare the commit after `@` on the `uses:` line with the one checked
-out in `.adbr/`.
+The workflow checks out the submodule and runs the setup and build
+actions in `.adbr/.github/actions/`. To see the revision recorded
+for CI, run the following command from the project root.
 
 ```sh
-git -C .adbr rev-parse HEAD
+git rev-parse HEAD:.adbr
 ```
 
-When the revisions match, `.adbr/.github/workflows/build.yml`
-contains the steps GitHub runs, including `make test`.
+After [checking out that revision](upgrades.md#catching-up-with-your-team),
+read `.adbr/.github/actions/build/action.yml` to see the build steps.
 
 ## Reproducing a build
 
@@ -109,7 +109,7 @@ make adbr/setup
 git diff -- .github/workflows/build.yml
 ```
 
-Check for `runner: macos-latest` under `with:` and commit the
+Check for `runs-on: macos-latest` in the build job and commit the
 workflow and Makefile changes together.
 
 Most projects use `ubuntu-latest` by default. Including

@@ -15,7 +15,12 @@ jobs:
     if: >-
       github.event_name != 'push' ||
       github.ref_name == github.event.repository.default_branch
-    # yamllint disable-line rule:line-length
-    uses: adambrett/.adbr/.github/workflows/build.yml@${ADBR_SHA}
-    with:
-      runner: ${ADBR_BUILD_RUNNER}
+    runs-on: ${ADBR_BUILD_RUNNER}
+    steps:
+      # yamllint disable-line rule:line-length
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # 7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: ./.adbr/.github/actions/setup
+      - uses: ./.adbr/.github/actions/build
