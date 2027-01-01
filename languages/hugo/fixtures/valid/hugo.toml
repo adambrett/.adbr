@@ -1,0 +1,3 @@
+baseURL = "https://example.org/site/"
+title = "Standalone site"
+disableKinds = ["taxonomy", "term", "rss"]

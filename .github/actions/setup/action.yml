@@ -1,0 +1,41 @@
+---
+name: Set up adbr
+description: Install GNU tools and the project's mise toolchain
+
+inputs:
+  working_directory:
+    description: Project directory for mise
+    default: "."
+  cache_key_prefix:
+    description: Cache prefix for the selected toolchain
+    default: mise-v1
+
+runs:
+  using: composite
+  steps:
+    - name: Install GNU tools
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+        brew install bash coreutils diffutils findutils gawk \
+          gettext grep make stow
+        prefix=$(brew --prefix)
+        echo "$prefix/bin" >> "$GITHUB_PATH"
+        for tool in coreutils findutils gawk grep make; do
+          echo "$prefix/opt/$tool/libexec/gnubin" >> "$GITHUB_PATH"
+        done
+    - name: Install GNU Stow
+      if: runner.os == 'Linux'
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y stow
+    - name: Require GNU Make 4.4 or newer
+      shell: bash
+      run: |
+        make --version | awk -F '[ .]' '
+          /^GNU Make / { print; ok = $3 > 4 || ($3 == 4 && $4 >= 4) }
+          END { exit !ok }'
+    - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
+      with:
+        version: 2026.12.18
+        working_directory: ${{ inputs.working_directory }}
+        cache_key_prefix: ${{ inputs.cache_key_prefix }}

@@ -1,0 +1,8 @@
+[tools]
+typos = "1.53.0"
+rumdl = "0.4.4"
+"github:hiromaily/yaml-lint-rs" = "0.4.0"
+trufflehog = "3.101.0"
+actionlint = "1.7.12"
+zizmor = "1.33.1"
+checkmake = "0.3.2"

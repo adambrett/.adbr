@@ -1,0 +1,6 @@
+baseURL = "https://example.org/module/example/"
+title = "Module example"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[[module.imports]]
+  path = "example.org/theme"

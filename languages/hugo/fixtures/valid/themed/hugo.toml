@@ -1,0 +1,4 @@
+baseURL = "https://example.org/themed/"
+theme = "sample"
+title = "Local theme"
+disableKinds = ["taxonomy", "term", "rss"]

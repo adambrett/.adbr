@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/vendor/**",
+    "languages/node/fixtures/vulnerable/**"
+  ],
+  "automerge": false,
+  "ignoreUnstable": true,
+  "separateMajorMinor": true,
+  "packageRules": [
+    {
+      "matchFileNames": [
+        "languages/**"
+      ],
+      "groupName": "{{ lookup (split packageFile '/') 1 }} tooling"
+    },
+    {
+      "matchManagers": ["mise"],
+      "matchDepTypes": ["tools"],
+      "groupName": "{{depName}} (mise)"
+    }
+  ]
+}

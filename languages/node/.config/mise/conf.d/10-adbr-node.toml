@@ -1,0 +1,5 @@
+[tools]
+node = "26.15.1"
+
+[env]
+NPM_CONFIG_FUND = "false"

@@ -1,0 +1,21 @@
+{
+  "name": "sample",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:unit": "node --test message.test.js",
+    "test:coverage": "NODE_V8_COVERAGE=coverage node --test --experimental-test-coverage --test-coverage-include=message.js --test-coverage-exclude=message.test.js --test-coverage-lines=80 message.test.js",
+    "lint": "eslint message.js message.test.js && prettier --check message.js message.test.js",
+    "format": "prettier --write message.js message.test.js",
+    "build": "node --check message.js && mkdir -p dist && cp message.js dist/"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": false
+  }
+}

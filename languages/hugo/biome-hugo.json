@@ -1,0 +1,17 @@
+{
+	"files": {
+		"includes": [
+			"**/assets/**/*.{css,scss}",
+			"!!**/.adbr",
+			"!!**/.hugo_cache",
+			"!!**/public",
+			"!!**/static",
+			"!!**/resources/_gen"
+		]
+	},
+	"assist": {
+		"actions": {
+			"source": { "useSortedProperties": "on" }
+		}
+	}
+}

@@ -1,0 +1,49 @@
+# editorconfig.org
+root = true
+
+[*]
+end_of_line = lf
+
+charset = utf-8
+
+trim_trailing_whitespace = true
+
+insert_final_newline = true
+
+[{Makefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+[.gitmodules]
+indent_style = tab
+indent_size = 4
+
+[*.go]
+indent_style = tab
+indent_size = 4
+
+[{*.js,*.json,*.toml,*.ts,*.yml,*.yaml}]
+indent_style = space
+indent_size = 2
+
+[*.php]
+indent_style = space
+indent_size = 4
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[{*.ino,*.c,*.h,*.cpp,*.hpp,*.tsx,*.jsx}]
+indent_style = space
+indent_size = 2
+
+[{*.sh,*.bats}]
+indent_style = tab
+indent_size = 4
+
+[/{.adbr,.venv,.hugo_cache,node_modules,vendor}]
+ignore = true
+
+[**/.terraform]
+ignore = true

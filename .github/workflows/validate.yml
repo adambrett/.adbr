@@ -1,0 +1,54 @@
+---
+name: Validate adbr
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  framework:
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, macos-latest]
+    uses: ./.github/workflows/build.yml
+    with:
+      runner: ${{ matrix.runner }}
+
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      suites: ${{ steps.find.outputs.suites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # 7.0.1
+        with:
+          persist-credentials: false
+      - id: find
+        run: |
+          names=$(make print-ADBR_LANGUAGES)
+          suites=$(jq -cn --arg names "${names#*= }" '$names | split(" ")')
+          echo "suites=$suites" >> "$GITHUB_OUTPUT"
+
+  unit:
+    needs: discover
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ${{ fromJSON(needs.discover.outputs.suites) }}
+    runs-on: >-
+      ${{ matrix.language == 'expo' && 'macos-latest'
+      || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # 7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          working_directory: languages/${{ matrix.language }}
+          cache_key_prefix: adbr-${{ matrix.language }}
+      - name: Run suite
+        env:
+          ADBR_LANGUAGE_TESTS: ${{ matrix.language }}
+        run: make test-languages

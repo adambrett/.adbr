@@ -1,0 +1,8 @@
+[tools]
+node = "26.15.1"
+java = "temurin-21.0.13.1+2.0.LTS"
+maestro = "cli-2.14.0"
+"npm:expo-doctor" = "1.21.9"
+
+[env]
+NPM_CONFIG_FUND = "false"

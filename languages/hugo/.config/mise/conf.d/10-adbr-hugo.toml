@@ -1,0 +1,5 @@
+[tools]
+biome = "2.6.12"
+hugo = "0.173.1"
+go = "1.27.5"
+"go:github.com/gohugoio/gotmplfmt" = "0.5.0"

@@ -1,0 +1,19 @@
+baseURL = "https://dot.adbr.dev/"
+title = ".adbr"
+locale = "en-GB"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[[module.imports]]
+  path = "github.com/adambrett/hugo-docs-hub"
+
+[params.docs]
+  repository = "https://github.com/adambrett/.adbr"
+  license = "BSD-3-Clause"
+  licenseURL = "https://github.com/adambrett/.adbr/blob/main/LICENSE"
+  authorURL = "https://adbr.me"
+
+[markup.tableOfContents]
+  endLevel = 2
+
+[markup.highlight]
+  style = "dracula"

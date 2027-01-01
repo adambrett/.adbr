@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "automerge": false,
+  "ignoreUnstable": true,
+  "packageRules": [
+    {
+      "matchManagers": ["mise"],
+      "groupName": "development tooling"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["adambrett/.adbr"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["git-submodules"],
+      "matchDepNames": [".adbr"],
+      "enabled": false
+    }
+  ]
+}

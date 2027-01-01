@@ -1,0 +1,6 @@
+.expo/
+android/
+ios/
+build/
+dist/
+coverage/

@@ -1,0 +1,35 @@
+---
+version: "2"
+
+run:
+  relative-path-mode: gomod
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - exhaustive
+    - forbidigo
+    - gocritic
+    - revive
+    - testifylint
+    - unconvert
+    - unparam
+  settings:
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: '^testing\.(T|B|F|TB)\.(Errorf?|Fatalf?|Fail(Now)?)$'
+          msg: Use testify/assert or testify/require.
+
+formatters:
+  enable:
+    - gofmt
+    - gci
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule

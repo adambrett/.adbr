@@ -1,0 +1,5 @@
+{
+  "extends": "expo/tsconfig.base",
+  "exclude": [".adbr", "node_modules", "ios", "android", "build"],
+  "compilerOptions": { "strict": true }
+}

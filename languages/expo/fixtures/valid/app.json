@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Sample",
+    "slug": "sample",
+    "ios": { "bundleIdentifier": "org.example.sample" },
+    "android": { "package": "org.example.sample" }
+  }
+}

@@ -1,0 +1,38 @@
+---
+name: Build
+
+"on":
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: ubuntu-latest
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # 7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - name: Dependencies
+        run: make depend
+      - name: Lint
+        run: make lint
+      - name: Type check
+        run: make typecheck
+      - name: Test
+        run: make test
+      - name: Coverage
+        run: make coverage
+      - name: Validate
+        run: make validate
+      - name: Audit
+        run: make audit
+      - name: Build
+        run: make build
