@@ -41,13 +41,13 @@ git status --short
 The update fetches the latest commit on the remote branch configured
 for `.adbr` and runs `make adbr/setup` using the new Makefiles.
 
-Check that the revision after `@` on the `uses:` line in
-`.github/workflows/build.yml` matches the submodule commit, even
-if the workflow itself has not changed.
+The first upgrade from the reusable workflow replaces the call to
+`adambrett/.adbr/.github/workflows/build.yml` with a checkout and
+two local actions. Commit the regenerated workflow with the submodule.
+Check the job name in any branch protection rules after the first run.
 
-```sh
-git -C .adbr rev-parse HEAD
-```
+After that, changes to the [build steps](ci.md#workflow-revision)
+take effect through the submodule alone.
 
 If setup stops part way through, check `git status` and the current
 submodule revision. Once the intended commit is checked out,
@@ -75,7 +75,7 @@ checks](ci.md#reproducing-a-build) and commit the submodule reference,
 configuration links and generated files together.
 
 The supplied Renovate configuration groups mise tool updates, leaving
-the submodule and its matching GitHub workflow for a separate change.
+the .adbr submodule for a separate change.
 
 ### Reverting an upgrade {#going-back-a-version}
 

@@ -202,8 +202,8 @@ update the lockfile with the project's package manager and commit
 both files together.
 
 For failures confined to GitHub, check `git status --short` for
-uncommitted files or links and compare `git -C .adbr rev-parse HEAD`
-with the revision in `.github/workflows/build.yml`. A local
+uncommitted files or links. Compare `git -C .adbr rev-parse HEAD`
+with [the revision CI uses](ci.md#workflow-revision). A local
 `make all` runs only three of the [eight CI steps](ci.md#reproducing-a-build).
 
 ## A build fails or output disappears

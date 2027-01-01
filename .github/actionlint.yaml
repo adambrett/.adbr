@@ -1,8 +1,0 @@
----
-paths:
-  .github/workflows/build.yml:
-    # Remove when actionlint recognises GitHub's $/ self-reference.
-    ignore:
-      - >-
-        ^specifying action "\$/\.github/actions/setup"
-        in invalid format because ref is missing\.

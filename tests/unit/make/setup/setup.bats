@@ -11,7 +11,7 @@ load ../../../test_helper.bash
 	make adbr/setup
 
 	# Then
-	grep --quiet 'runner: ubuntu-latest' .github/workflows/build.yml
+	grep --quiet 'runs-on: ubuntu-latest' .github/workflows/build.yml
 }
 
 @test "setup replaces a locally edited Renovate config" {

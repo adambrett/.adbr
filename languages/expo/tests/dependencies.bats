@@ -67,7 +67,7 @@ prepare_stale_lock() {
 	make adbr/setup
 
 	# Then
-	grep --quiet 'runner: macos-latest' .github/workflows/build.yml
+	grep --quiet 'runs-on: macos-latest' .github/workflows/build.yml
 	[[ -f .config/mise/conf.d/10-adbr-bash.toml ]]
 	grep -q NPM_CONFIG_FUND .config/mise/conf.d/10-adbr-expo.toml
 }
@@ -81,5 +81,5 @@ prepare_stale_lock() {
 	make adbr/setup
 
 	# Then
-	grep -q 'runner: macos-15' .github/workflows/build.yml
+	grep -q 'runs-on: macos-15' .github/workflows/build.yml
 }

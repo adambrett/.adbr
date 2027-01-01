@@ -1,0 +1,31 @@
+---
+name: Build with adbr
+description: Run the shared Make targets for CI
+
+runs:
+  using: composite
+  steps:
+    - name: Dependencies
+      shell: bash
+      run: make depend
+    - name: Lint
+      shell: bash
+      run: make lint
+    - name: Type check
+      shell: bash
+      run: make typecheck
+    - name: Test
+      shell: bash
+      run: make test
+    - name: Coverage
+      shell: bash
+      run: make coverage
+    - name: Validate
+      shell: bash
+      run: make validate
+    - name: Audit
+      shell: bash
+      run: make audit
+    - name: Build
+      shell: bash
+      run: make build
