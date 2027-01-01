@@ -16,9 +16,10 @@ Commit the workflow that
 `.github/workflows/build.yml` along with the submodule reference,
 configuration links and lockfiles.
 
-GitHub runs the workflow on pull requests and on pushes to the
-default branch. To run the workflow on another branch before opening
-a pull request, start it manually from the Actions tab.
+GitHub builds each push to the default branch independently. When
+you push another commit to an open pull request, GitHub cancels the
+previous build for that pull request. You can also start a build
+manually from the Actions tab without interrupting other builds.
 
 ### Workflow revision
 

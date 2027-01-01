@@ -22,6 +22,26 @@ load ../../../test_helper.bash
 	grep --quiet 'github.event.repository.default_branch' .github/workflows/build.yml
 }
 
+@test "the framework builds pull requests and limits branch pushes to main" {
+	local workflow=.adbr/.github/workflows/build.yml
+	grep -Fxq '  pull_request:' "$workflow"
+	grep -Fxq '    branches: [main]' "$workflow"
+}
+
+@test "framework and generated builds cancel only older runs of the same pull request" {
+	# Given the default workflow template
+
+	# When
+	make adbr/setup/workflow
+
+	# Then
+	local workflow
+	for workflow in .adbr/.github/workflows/build.yml .github/workflows/build.yml; do
+		grep -Fq "group: \${{ github.workflow }}-\${{ github.event.number || github.run_id }}" "$workflow"
+		grep -Fq "cancel-in-progress: \${{ github.event_name == 'pull_request' }}" "$workflow"
+	done
+}
+
 @test "setup keeps unrelated workflows" {
 	# Given
 	mkdir -p .github/workflows
