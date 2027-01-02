@@ -1,7 +1,13 @@
 # Variables
 override undefine ADBR_LINT_EXCLUDES
+override undefine ADBR_DEPENDENCY_DIRS
 # Languages can register paths relative to roots set after their includes.
-ADBR_LINT_EXCLUDES = .adbr
+ADBR_DEPENDENCY_DIRS =
+ADBR_LINT_EXCLUDES = .adbr ${ADBR_DEPENDENCY_DIRS:%=**/%}
+# Keep absent directories anchored at the root, not matched by basename.
+ADBR_LINT_FILES = $(foreach path,$(filter-out **/%,${ADBR_LINT_EXCLUDES}),$(if $(wildcard ${path}/.),,$(wildcard ${path})))
+ADBR_LINT_DIRS = $(filter-out ${ADBR_LINT_FILES},${ADBR_LINT_EXCLUDES})
+ADBR_LINT_GLOBS = $(strip ${ADBR_LINT_FILES} ${ADBR_LINT_DIRS:%=%/**})
 
 # Helpers
 .PHONY: all

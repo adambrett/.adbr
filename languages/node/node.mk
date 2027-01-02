@@ -2,12 +2,14 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += node
-ADBR_LINT_EXCLUDES += node_modules
+ADBR_LANGUAGES       += node
+ADBR_DEPENDENCY_DIRS += node_modules .pnpm-store
+ADBR_LINT_EXCLUDES   += **/dist **/coverage pnpm-lock.yaml
 
 # Applications
-NPM ?= npm
-TSC ?= ./node_modules/.bin/tsc
+NODE ?= node
+NPM  ?= $(if $(wildcard pnpm-lock.yaml),pnpm,npm)
+TSC  ?= ./node_modules/.bin/tsc
 
 # Helpers
 fmt: node/fmt
@@ -20,13 +22,23 @@ node/fmt:
 depend: node/depend
 
 .PHONY: node/depend
-node/depend: ## Install npm dependencies
-	if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then $(NPM) ci; else $(NPM) install; fi
+node/depend: ## Install Node dependencies
+	if [[ -f pnpm-lock.yaml ]]; then \
+		for lock in package-lock.json npm-shrinkwrap.json; do \
+			[[ ! -f $$lock ]] || { echo "Conflicting lockfiles: pnpm-lock.yaml and $$lock" >&2; exit 1; }; \
+		done; \
+		[[ $${NPM##*/} != npm ]] || { echo "pnpm-lock.yaml requires pnpm" >&2; exit 1; }; \
+		$(NPM) install --frozen-lockfile; \
+	elif [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then \
+		$(NPM) ci; \
+	else \
+		$(NPM) install; \
+	fi
 
 upgrade: node/upgrade
 
 .PHONY: node/upgrade
-node/upgrade: ## Update npm dependencies
+node/upgrade: ## Update Node dependencies
 	$(NPM) update
 
 # Linting
@@ -40,12 +52,17 @@ typecheck: node/typecheck
 
 .PHONY: node/typecheck
 node/typecheck: ## Check TypeScript projects
-	if [[ -f tsconfig.json ]]; then $(TSC) --noEmit; fi
+	has_script=false; \
+	if [[ -f package.json ]]; then \
+		has_script=$$($(NODE) -p 'Object.hasOwn(require("./package.json").scripts ?? {}, "typecheck")'); \
+	fi; \
+	if [[ $$has_script == true ]]; then $(NPM) run typecheck; \
+	elif [[ -f tsconfig.json ]]; then $(TSC) --noEmit; fi
 
 audit: node/audit
 
 .PHONY: node/audit
-node/audit: ## Audit npm dependencies
+node/audit: ## Audit Node dependencies
 	$(NPM) audit
 
 # Testing
@@ -94,7 +111,7 @@ node/clean:
 	rm -rf -- ./dist ./coverage
 
 .PHONY: node/clean-modules
-node/clean-modules: ## Remove installed npm dependencies
+node/clean-modules: ## Remove installed Node dependencies
 	rm -rf -- ./node_modules
 
 clean-all: node/clean-all

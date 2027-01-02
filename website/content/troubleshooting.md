@@ -171,8 +171,8 @@ guide. Run `make functional-tests` separately for functional tests.
 
 For JavaScript projects, check the type and coverage settings as well.
 
-- `make node/typecheck` skips type checking without a `tsconfig.json`
-  at the project root.
+- `make node/typecheck` needs a root `typecheck` script or
+  `tsconfig.json`. The script takes precedence.
 - For Node and Expo, configure `test:coverage` to exit with a non-zero
   status when coverage falls below the chosen threshold.
 

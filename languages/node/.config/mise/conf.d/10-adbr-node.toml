@@ -1,5 +1,6 @@
 [tools]
 node = "26.15.1"
+pnpm = "10.34.11"
 
 [env]
 NPM_CONFIG_FUND = "false"

@@ -107,7 +107,7 @@ To update both sets of dependencies without changing .adbr itself, run
 | Target | Operation |
 | --- | --- |
 | `golang/upgrade` | Upgrade packages and test dependencies, tidy and refresh existing vendoring |
-| `node/upgrade` | Run `npm update` |
+| `node/upgrade` | Run `npm update` or `pnpm update` |
 | `expo/upgrade` | Align packages with the installed Expo SDK |
 | `python/upgrade` | Refresh locked Python versions |
 | `hugo/upgrade` | Update the site's modules if it has a `go.mod` |

@@ -118,13 +118,18 @@ The spelling, Markdown, secret and YAML checks, Ruff and ty skip
 These include `node_modules/`, `vendor/`, `.venv/`, `.hugo_cache/` and
 the `.terraform/` directory under `TF_ROOT`.
 
-To skip another dependency directory in all these checks and Python
-formatting, append its path relative to the project root after the
-language includes in the Makefile.
+To skip a file or directory, append its path relative to the project
+root after the language includes in the Makefile.
 
 ```makefile
-ADBR_LINT_EXCLUDES += third_party
+ADBR_LINT_EXCLUDES += third_party generated/schema.yaml
 ```
+
+Individual files remain in the secret scan. The Node include skips
+`node_modules/` and `.pnpm-store/` at any depth, including for secret
+scans. It also skips `dist/` and `coverage/` at any depth and the root
+`pnpm-lock.yaml` for formatting, spelling and YAML checks. Secret scans
+still check those outputs and the lockfile.
 
 > Adding a path to `.gitignore` alone does not exclude it from
 > every linter.

@@ -159,8 +159,8 @@ defaults to the variable name in lower case.
 | Shared lint | `ACTIONLINT`, `ZIZMOR`, `CHECKMAKE`, `RUMDL`, `TRUFFLEHOG`, `TYPOS`, `YAML_LINT` (`yaml-lint`) |
 | Bash | `BATS`, `SHFMT`, `SHELLCHECK`, `XARGS` |
 | Go | `GO`, `GOLANGCI_LINT` (`golangci-lint`), `GO_TEST_COVERAGE` (`go-test-coverage`), `GOVULNCHECK` |
-| Node and Expo | `NPM`, `TSC` (`./node_modules/.bin/tsc`) |
-| Expo | `EXPO` (`./node_modules/.bin/expo`), `EXPO_DOCTOR` (`expo-doctor`), `MAESTRO`, `GRADLE` (`./android/gradlew`) |
+| Node | `NODE`, `NPM` (npm or pnpm), `TSC` (`./node_modules/.bin/tsc`) |
+| Expo | `NPM`, `TSC` (`./node_modules/.bin/tsc`), `EXPO` (`./node_modules/.bin/expo`), `EXPO_DOCTOR` (`expo-doctor`), `MAESTRO`, `GRADLE` (`./android/gradlew`) |
 | Python | `PYTHON` (`python3`), `UV`, `RUFF`, `TY`, `PYTEST`, `FIND` |
 | Hugo and Packer | `HUGO`, `BIOME`, `GOTMPLFMT`, `PACKER` |
 | Terraform | `TOFU`, `TFLINT`, `TRIVY`, `TF_SUMMARIZE` (`tf-summarize`) |

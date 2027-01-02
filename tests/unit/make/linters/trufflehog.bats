@@ -60,3 +60,17 @@ write_secret() {
 	# Then
 	[[ $status != 0 && $output == *docs/foo_modules/example.env* ]]
 }
+
+@test "secret scanning checks lint-excluded files but skips nested Node dependencies" {
+	# Given
+	select_languages node
+	mkdir -p packages/lib/node_modules
+	write_secret packages/lib/node_modules/example.env
+	write_secret pnpm-lock.yaml
+
+	# When
+	run make lint-secrets
+
+	# Then
+	[[ $status != 0 && $output == *pnpm-lock.yaml* && $output != *example.env* ]]
+}

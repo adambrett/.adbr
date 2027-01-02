@@ -86,6 +86,24 @@ prepare_lint_files() {
 	[[ $status == 0 ]]
 }
 
+@test "shared linters skip individual files without ignoring their neighbours" {
+	# Given
+	touch .gitignore
+	mkdir generated
+	echo '#invalid' >generated/page.md
+	echo 'invalid: [' >generated/config.yaml
+	echo receive | sed 's/ei/ie/' >generated/word.txt
+	echo 'ADBR_LINT_EXCLUDES += generated/page.md generated/config.yaml generated/word.txt' >>Makefile
+
+	# When
+	make lint-yaml lint-markdown lint-spelling
+	cp generated/config.yaml generated/other.yaml
+	run make lint-yaml
+
+	# Then
+	[[ $status != 0 && $output == *other.yaml* && $output != *config.yaml* ]]
+}
+
 @test "shared linters still check nested directories with dependency names" {
 	# Given
 	prepare_lint_files
