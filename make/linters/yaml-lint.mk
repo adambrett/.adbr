@@ -6,4 +6,5 @@ lint: lint-yaml
 
 .PHONY: lint-yaml
 lint-yaml: adbr/check-lint-excludes ## Lint YAML
-	printf '/%s/\n' ${ADBR_LINT_EXCLUDES} | $(YAML_LINT) --config "${LINT_CONFIG_DIR}/.yamllint" .
+	read -ra patterns <<< "$$ADBR_LINT_EXCLUDES"; \
+	printf '/%s\n' "$${patterns[@]}" | $(YAML_LINT) --config "${LINT_CONFIG_DIR}/.yamllint" .

@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += foo
-ADBR_LINT_EXCLUDES += foo_modules
+ADBR_LANGUAGES       += foo
+ADBR_LINT_EXCLUDES   += foo_modules/**
+ADBR_SECRET_EXCLUDES += foo_modules
 
 adbr/check-lint-excludes: foo/check-root
 

@@ -1,7 +1,9 @@
 # Variables
 override undefine ADBR_LINT_EXCLUDES
+override undefine ADBR_SECRET_EXCLUDES
 # Languages can register paths relative to roots set after their includes.
-ADBR_LINT_EXCLUDES = .adbr
+ADBR_LINT_EXCLUDES   = .adbr/**
+ADBR_SECRET_EXCLUDES = .git .adbr
 
 # Helpers
 .PHONY: all

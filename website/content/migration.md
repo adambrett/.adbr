@@ -99,7 +99,7 @@ seed: ## Load sample data
 ```
 
 - Indent the command with a tab. The Node Makefile sets `NPM` to `npm`
-  by default.
+  by default and to `pnpm` when the root contains `pnpm-lock.yaml`.
 - `.PHONY` tells Make to run the command even if a file called `seed`
   exists.
 - The comment after `##` describes the target in `make help`.

@@ -4,7 +4,7 @@ weight: 14
 group: Language guides
 ---
 
-For `make node/unit-tests`, the Node Makefile calls an npm script named
+For `make node/unit-tests`, the Node Makefile calls a script named
 `test:unit`. Define that script in `package.json` with the project's
 usual test command.
 
@@ -94,15 +94,16 @@ projects without integration tests to omit `test:integration`.
 If the script exists and exits with a non-zero status, npm reports
 the error and `make test` fails.
 
-## npm scripts {#which-scripts-run}
+## Package scripts {#which-scripts-run}
 
 Check the names under `scripts` in `package.json` against the table
 below and [add an alias](#using-existing-scripts) for any that differ.
 
-| Target | npm script |
+| Target | Package script |
 | --- | --- |
 | `node/fmt` | `format` |
 | `node/lint` | `lint` |
+| `node/typecheck` | `typecheck` if present |
 | `node/unit-tests` | `test:unit` |
 | `node/integration-tests` | `test:integration` if present |
 | `node/functional-tests` | `test:e2e` if present |
@@ -126,10 +127,14 @@ built-in test runner.
 
 ### Type checking
 
-For TypeScript projects, add `typescript` to the development
-dependencies and put `tsconfig.json` in the project root.
-When that file exists, `make node/typecheck` runs the local copy
-of `tsc` in `node_modules/.bin/` with `--noEmit`.
+For a workspace, define a root `typecheck` script that checks each
+package. For example, use `"typecheck": "pnpm -r typecheck"` when each
+package has its own script. A failing script stops the check.
+
+Without that script, `make node/typecheck` runs the local copy of
+`tsc` with `--noEmit` if the root contains `tsconfig.json`. Install
+`typescript` as a development dependency for this fallback. With
+neither a script nor a root configuration, the check does nothing.
 
 ### Using existing scripts
 
@@ -161,18 +166,25 @@ tests and 10 integration tests, look for both counts in the output.
 
 ## Dependencies and outputs
 
-After `npm install` creates `package-lock.json` on the first run of
-`make depend`, run `make VERBOSE=true node/depend` to see how the
-lockfile affects the next install.
+The Node toolchain includes npm and pnpm. Make selects the package
+manager for scripts, installs, audits and upgrades from the root
+lockfile. Run `make VERBOSE=true node/depend` to see the install command.
 
 | Project files | Install command |
 | --- | --- |
 | `package-lock.json` or `npm-shrinkwrap.json` | `npm ci` |
-| Neither lockfile | `npm install` |
+| `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` |
+| No lockfile | `npm install` |
 
-Commit the lockfile to give fresh checkouts the same versions.
-Use `make node/audit` for `npm audit` and `make node/upgrade`
-for `npm update`.
+To start a new pnpm project without a lockfile, run
+`make NPM=pnpm depend` once. Commit the resulting lockfile.
+If both npm and pnpm lockfiles exist, `make depend` stops before
+installing. Keep only the lockfile for the intended package manager.
+Do not override `NPM` with npm when a pnpm lockfile exists.
+
+Use `make node/audit` to check dependencies and `make node/upgrade`
+to update them. The [shared linters](targets.md#checking-somebody-elses-spelling)
+skip generated dependencies and outputs even in nested packages.
 
 > `make build` clears `dist/` before calling the build script.
 > Save any [Python distributions](polyglot.md#two-builds-one-directory)

@@ -2,12 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += python
-ADBR_LINT_EXCLUDES += .venv
-
-# Variables
-RUFF_EXCLUDES = $(foreach dir,${ADBR_LINT_EXCLUDES},--extend-exclude './${dir}')
-TY_EXCLUDES   = $(foreach dir,${ADBR_LINT_EXCLUDES},--exclude './${dir}')
+ADBR_LANGUAGES       += python
+ADBR_LINT_EXCLUDES   += .venv/**
+ADBR_SECRET_EXCLUDES += .venv
 
 # Applications
 PYTHON ?= python3
@@ -22,8 +19,9 @@ fmt: python/fmt
 
 .PHONY: python/fmt
 python/fmt: adbr/check-lint-excludes ## Fix and format Python
-	$(UV) run --locked $(RUFF) check --fix ${RUFF_EXCLUDES}
-	$(UV) run --locked $(RUFF) format ${RUFF_EXCLUDES}
+	read -ra patterns <<< "$$ADBR_LINT_EXCLUDES"; \
+	$(UV) run --locked $(RUFF) check --fix "$${patterns[@]/#/--extend-exclude=./}"; \
+	$(UV) run --locked $(RUFF) format "$${patterns[@]/#/--extend-exclude=./}"
 
 # Dependencies
 depend: python/depend
@@ -43,14 +41,16 @@ lint: python/lint
 
 .PHONY: python/lint
 python/lint: adbr/check-lint-excludes ## Check Python style and formatting
-	$(UV) run --locked $(RUFF) check ${RUFF_EXCLUDES}
-	$(UV) run --locked $(RUFF) format --check ${RUFF_EXCLUDES}
+	read -ra patterns <<< "$$ADBR_LINT_EXCLUDES"; \
+	$(UV) run --locked $(RUFF) check "$${patterns[@]/#/--extend-exclude=./}"; \
+	$(UV) run --locked $(RUFF) format --check "$${patterns[@]/#/--extend-exclude=./}"
 
 typecheck: python/typecheck
 
 .PHONY: python/typecheck
 python/typecheck: adbr/check-lint-excludes ## Check Python types
-	$(UV) run --locked $(TY) check ${TY_EXCLUDES}
+	read -ra patterns <<< "$$ADBR_LINT_EXCLUDES"; \
+	$(UV) run --locked $(TY) check "$${patterns[@]/#/--exclude=./}"
 
 audit: python/audit
 
