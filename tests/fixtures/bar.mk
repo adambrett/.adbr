@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += bar
-ADBR_LINT_EXCLUDES += bar_modules
+ADBR_LANGUAGES       += bar
+ADBR_LINT_EXCLUDES   += bar_modules/**
+ADBR_SECRET_EXCLUDES += bar_modules
 
 test: bar/test
 .PHONY: bar/test

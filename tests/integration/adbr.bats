@@ -104,6 +104,20 @@ prepare_lint_files() {
 	[[ $status != 0 && $output == *other.yaml* && $output != *config.yaml* ]]
 }
 
+@test "shared linters accept explicit recursive globs alongside root paths" {
+	# Given
+	prepare_lint_files
+	mkdir -p apps/site
+	mv bar_modules apps/site/
+	echo 'ADBR_LINT_EXCLUDES += **/bar_modules/**' >>Makefile
+
+	# When
+	run make lint-yaml lint-markdown lint-spelling
+
+	# Then
+	[[ $status == 0 ]]
+}
+
 @test "shared linters still check nested directories with dependency names" {
 	# Given
 	prepare_lint_files

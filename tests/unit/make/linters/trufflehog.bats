@@ -74,3 +74,22 @@ write_secret() {
 	# Then
 	[[ $status != 0 && $output == *pnpm-lock.yaml* && $output != *example.env* ]]
 }
+
+@test "lint and secret exclusions are independent" {
+	# Given
+	echo 'ADBR_LINT_EXCLUDES += generated/**' >>Makefile
+	echo 'ADBR_SECRET_EXCLUDES += third_party' >>Makefile
+	mkdir generated third_party
+	write_secret generated/checked.env
+	write_secret third_party/skipped.env
+	echo 'invalid: [' >third_party/checked.yaml
+	touch .gitignore
+
+	# When
+	run make lint-secrets
+
+	# Then
+	[[ $status != 0 && $output == *checked.env* && $output != *skipped.env* ]]
+	run make lint-yaml
+	[[ $status != 0 && $output == *checked.yaml* ]]
+}

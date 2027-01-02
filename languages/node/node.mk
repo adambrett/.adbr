@@ -3,13 +3,18 @@ include .adbr/make/adbr.mk
 endif
 
 ADBR_LANGUAGES       += node
-ADBR_DEPENDENCY_DIRS += node_modules .pnpm-store
-ADBR_LINT_EXCLUDES   += **/dist **/coverage pnpm-lock.yaml
+ADBR_LINT_EXCLUDES   += **/node_modules/** **/.pnpm-store/**
+ADBR_LINT_EXCLUDES   += **/dist/** **/coverage/** pnpm-lock.yaml
+ADBR_SECRET_EXCLUDES += **/node_modules **/.pnpm-store
 
 # Applications
 NODE ?= node
-NPM  ?= $(if $(wildcard pnpm-lock.yaml),pnpm,npm)
 TSC  ?= ./node_modules/.bin/tsc
+ifneq ($(wildcard pnpm-lock.yaml),)
+NPM  ?= pnpm
+else
+NPM  ?= npm
+endif
 
 # Helpers
 fmt: node/fmt

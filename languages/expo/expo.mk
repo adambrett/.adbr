@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += expo
-ADBR_LINT_EXCLUDES += node_modules
+ADBR_LANGUAGES       += expo
+ADBR_LINT_EXCLUDES   += node_modules/**
+ADBR_SECRET_EXCLUDES += node_modules
 
 # Variables
 ADBR_BUILD_RUNNER ?= macos-latest

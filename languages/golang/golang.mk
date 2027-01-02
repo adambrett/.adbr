@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += golang
-ADBR_LINT_EXCLUDES += vendor
+ADBR_LANGUAGES       += golang
+ADBR_LINT_EXCLUDES   += vendor/**
+ADBR_SECRET_EXCLUDES += vendor
 
 # Variables
 GO_BUILD_TAGS ?=

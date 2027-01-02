@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += hugo
-ADBR_LINT_EXCLUDES += .hugo_cache
+ADBR_LANGUAGES       += hugo
+ADBR_LINT_EXCLUDES   += .hugo_cache/**
+ADBR_SECRET_EXCLUDES += .hugo_cache
 
 # Variables
 HUGO_ROOT                   ?= .

@@ -49,11 +49,13 @@ GNU Stow links `dot-foorc` as `.foorc` when the project selects that language.
 Keep mise files under `.config/mise/conf.d/`.
 
 Register dependency directories alongside `ADBR_LANGUAGES` in the language
-Makefile. For example, `ADBR_LINT_EXCLUDES += vendor` tells the shared
-linters, Ruff and ty to skip the root `vendor/` directory.
+Makefile. For example, `ADBR_LINT_EXCLUDES += vendor/**` tells the shared
+linters, Ruff and ty to skip the root `vendor/` directory. Register
+`ADBR_SECRET_EXCLUDES += vendor` separately if the secret scanner should
+skip it too. Never derive secret exclusions from lint patterns.
 If a path depends on project settings, add its validation target as a
 prerequisite of `adbr/check-lint-excludes`. Each target that reads
-`ADBR_LINT_EXCLUDES` depends on that target. Check the native formatters
+either exclusion list depends on that target. Check the native formatters
 too. Each tool decides which ignore files it honours.
 
 Cover 100% of changed behaviour, including failures that should stop a shared

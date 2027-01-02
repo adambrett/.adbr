@@ -2,8 +2,9 @@ ifndef ADBR_LOADED
 include .adbr/make/adbr.mk
 endif
 
-ADBR_LANGUAGES     += terraform
-ADBR_LINT_EXCLUDES += ${TF_MODULE_CACHE}
+ADBR_LANGUAGES       += terraform
+ADBR_LINT_EXCLUDES   += ${TF_MODULE_CACHE}/**
+ADBR_SECRET_EXCLUDES += ${TF_MODULE_CACHE}
 
 # Variables
 TF_ROOT         ?= .
